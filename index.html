@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025 腸病毒防治重點整理 | 衛教指南</title>
+    
+    <!-- 引入 Google Fonts: Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 引入 Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind 配置 (馬卡龍色系) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        macaron: {
+                            blue: '#A0C4FF',       /* 主色：柔和天藍 */
+                            blueLight: '#E8F1FF',  /* 極淺藍背景 */
+                            mint: '#BDE7E4',       /* 輔助：薄荷綠 */
+                            mintLight: '#E6F7F6',
+                            coral: '#FFABAB',      /* 警示：柔和珊瑚紅 */
+                            coralLight: '#FFF0F0',
+                            text: '#475569',       /* 文字：岩石灰藍 */
+                            dark: '#334155',       /* 標題：深灰藍 */
+                            white: '#FFFFFF'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans TC', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(160, 196, 255, 0.2)',
+                        'card': '0 4px 20px rgba(0, 0, 0, 0.03)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #475569;
+        }
+        /* 隱藏滾動條但保持功能 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* 玻璃擬態 */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-macaron-blue selection:text-white">
+
+    <!-- 導覽列 -->
+    <nav class="glass-nav fixed w-full z-50 top-0 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo / Title -->
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <div class="bg-macaron-blue text-white p-1.5 rounded-lg">
+                        <i data-lucide="shield-plus" class="w-6 h-6"></i>
+                    </div>
+                    <span class="font-bold text-lg text-macaron-dark tracking-wide">腸病毒衛教 <span class="text-macaron-blue text-sm font-normal">2025</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#status" class="text-macaron-text hover:text-macaron-blue font-medium transition-colors">疫情現況</a>
+                    <a href="#symptoms" class="text-macaron-text hover:text-macaron-blue font-medium transition-colors">重症前兆</a>
+                    <a href="#prevention" class="text-macaron-text hover:text-macaron-blue font-medium transition-colors">預防消毒</a>
+                    <a href="#vaccine" class="text-macaron-text hover:text-macaron-blue font-medium transition-colors">疫苗建議</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-macaron-dark p-2 rounded-md hover:bg-gray-100">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#status" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-macaron-blue hover:bg-macaron-blueLight">疫情現況</a>
+                <a href="#symptoms" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-macaron-coral hover:bg-macaron-coralLight">重症前兆</a>
+                <a href="#prevention" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-macaron-blue hover:bg-macaron-blueLight">預防消毒</a>
+                <a href="#vaccine" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-macaron-blue hover:bg-macaron-blueLight">疫苗建議</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Hero -->
+    <header class="pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+        <span class="inline-block py-1 px-3 rounded-full bg-macaron-blueLight text-macaron-blue text-sm font-bold mb-4 tracking-wider">2025 最新指南彙編</span>
+        <h1 class="text-4xl sm:text-5xl font-bold text-macaron-dark mb-6 leading-tight">
+            腸病毒防治<span class="text-macaron-blue">重點整理</span>
+        </h1>
+        <p class="text-lg text-macaron-text max-w-2xl mx-auto mb-8">
+            守護家中寶貝，從正確知識開始。掌握最新疫情資訊、辨識重症前兆、學習正確消毒與疫苗接種建議。
+        </p>
+        <div class="flex justify-center gap-4">
+            <a href="#symptoms" class="bg-macaron-coral text-white px-6 py-3 rounded-full font-bold shadow-soft hover:shadow-lg hover:bg-red-400 transition-all transform hover:-translate-y-1 flex items-center gap-2">
+                <i data-lucide="alert-circle" class="w-5 h-5"></i>
+                檢視重症警訊
+            </a>
+            <a href="#prevention" class="bg-macaron-mint text-macaron-dark px-6 py-3 rounded-full font-bold shadow-soft hover:shadow-lg hover:bg-teal-200 transition-all transform hover:-translate-y-1 flex items-center gap-2">
+                <i data-lucide="droplets" class="w-5 h-5"></i>
+                消毒指南
+            </a>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-24">
+
+        <!-- I. 疫情現況 -->
+        <section id="status" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-10 h-10 rounded-full bg-macaron-blueLight flex items-center justify-center text-macaron-blue font-bold text-xl">1</div>
+                <h2 class="text-2xl font-bold text-macaron-dark">疫情現況 (截至 2025/12)</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-card border border-gray-50 hover:border-macaron-blue transition-colors group">
+                    <div class="text-sm text-gray-400 font-medium mb-2">門急診人次</div>
+                    <div class="text-3xl font-bold text-macaron-blue group-hover:scale-105 transition-transform origin-left">10,438</div>
+                    <div class="text-xs text-gray-500 mt-2 flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-yellow-400"></span>
+                        仍處於流行期
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-card border border-gray-50 hover:border-macaron-coral transition-colors group">
+                    <div class="text-sm text-gray-400 font-medium mb-2">累計重症/死亡</div>
+                    <div class="text-3xl font-bold text-macaron-coral group-hover:scale-105 transition-transform origin-left">19 <span class="text-lg text-gray-400 font-normal">/</span> 9</div>
+                    <div class="text-xs text-gray-500 mt-2">近 6 年同期最高</div>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-card border border-gray-50 hover:border-macaron-mint transition-colors">
+                    <div class="text-sm text-gray-400 font-medium mb-2">流行型別</div>
+                    <div class="font-bold text-macaron-dark">克沙奇 A16 & A6</div>
+                    <div class="text-xs text-gray-500 mt-2 border-t pt-2 border-gray-100">
+                        重症：伊科病毒 11 型 (17例)
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-white p-6 rounded-2xl shadow-card border border-gray-50 hover:border-macaron-blue transition-colors">
+                    <div class="text-sm text-gray-400 font-medium mb-2">高風險群</div>
+                    <div class="font-bold text-macaron-dark">新生兒 & 5歲以下</div>
+                    <div class="text-xs text-gray-500 mt-2 border-t pt-2 border-gray-100">
+                        今年15例重症為新生兒
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- II. 重症前兆 (重點設計) -->
+        <section id="symptoms" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-10 h-10 rounded-full bg-macaron-coralLight flex items-center justify-center text-macaron-coral font-bold text-xl">2</div>
+                <h2 class="text-2xl font-bold text-macaron-dark">感染症狀與重症前兆</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- 左側：一般症狀 (淺藍) -->
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="bg-white rounded-2xl p-6 shadow-card border-t-4 border-macaron-blue">
+                        <h3 class="text-lg font-bold text-macaron-dark mb-4 flex items-center gap-2">
+                            <i data-lucide="thermometer" class="text-macaron-blue w-5 h-5"></i>
+                            一般症狀
+                        </h3>
+                        <p class="text-sm text-gray-500 mb-4">大多 7-10 天內自然痊癒，具高度傳染力。</p>
+                        
+                        <div class="space-y-4">
+                            <div class="bg-macaron-blueLight p-4 rounded-xl">
+                                <span class="font-bold text-macaron-dark block text-sm">手足口病</span>
+                                <span class="text-xs text-gray-500">手掌、腳掌、口腔黏膜水泡，臀部紅疹。</span>
+                            </div>
+                            <div class="bg-macaron-blueLight p-4 rounded-xl">
+                                <span class="font-bold text-macaron-dark block text-sm">疱疹性咽峽炎</span>
+                                <span class="text-xs text-gray-500">突發高燒、嘔吐、咽喉後部水泡潰瘍。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側：重症警訊 (核心重點 - 柔和紅) -->
+                <div class="lg:col-span-2">
+                    <div class="bg-gradient-to-br from-macaron-coralLight to-white rounded-3xl p-8 border border-macaron-coral/20 shadow-soft relative overflow-hidden">
+                        <!-- Background Decoration -->
+                        <div class="absolute -right-10 -top-10 w-40 h-40 bg-macaron-coral/10 rounded-full blur-3xl"></div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6">
+                            <h3 class="text-2xl font-bold text-macaron-coral flex items-center gap-2">
+                                <i data-lucide="siren" class="w-8 h-8 animate-pulse"></i>
+                                重症前兆 (5歲以下)
+                            </h3>
+                            <span class="text-sm font-medium bg-white px-3 py-1 rounded-full text-macaron-coral shadow-sm mt-2 sm:mt-0 inline-block">
+                                出現任一徵兆立即就醫
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Alert Item 1 -->
+                            <div class="bg-white p-5 rounded-xl shadow-sm hover:shadow-md transition-all border-l-4 border-macaron-coral">
+                                <div class="flex items-start gap-3">
+                                    <i data-lucide="zap-off" class="w-6 h-6 text-macaron-coral shrink-0 mt-1"></i>
+                                    <div>
+                                        <h4 class="font-bold text-macaron-dark">嗜睡、意識改變</h4>
+                                        <p class="text-sm text-gray-500 mt-1">眼神呆滯、活力不佳、手腳無力 (體溫正常時判斷)。</p>
+                                    </div>
+                                </div>
+                            </div>
+                             <!-- Alert Item 2 -->
+                             <div class="bg-white p-5 rounded-xl shadow-sm hover:shadow-md transition-all border-l-4 border-macaron-coral">
+                                <div class="flex items-start gap-3">
+                                    <i data-lucide="activity" class="w-6 h-6 text-macaron-coral shrink-0 mt-1"></i>
+                                    <div>
+                                        <h4 class="font-bold text-macaron-dark">肌躍型抽搐</h4>
+                                        <p class="text-sm text-gray-500 mt-1">睡覺時突發性全身肌肉收縮 (像受驚嚇)，頻繁出現為異常。</p>
+                                    </div>
+                                </div>
+                            </div>
+                             <!-- Alert Item 3 -->
+                             <div class="bg-white p-5 rounded-xl shadow-sm hover:shadow-md transition-all border-l-4 border-macaron-coral">
+                                <div class="flex items-start gap-3">
+                                    <i data-lucide="frown" class="w-6 h-6 text-macaron-coral shrink-0 mt-1"></i>
+                                    <div>
+                                        <h4 class="font-bold text-macaron-dark">持續嘔吐</h4>
+                                        <p class="text-sm text-gray-500 mt-1">無腸胃炎症狀但一直吐，伴隨嗜睡更需注意。</p>
+                                    </div>
+                                </div>
+                            </div>
+                             <!-- Alert Item 4 -->
+                             <div class="bg-white p-5 rounded-xl shadow-sm hover:shadow-md transition-all border-l-4 border-macaron-coral">
+                                <div class="flex items-start gap-3">
+                                    <i data-lucide="heart-pulse" class="w-6 h-6 text-macaron-coral shrink-0 mt-1"></i>
+                                    <div>
+                                        <h4 class="font-bold text-macaron-dark">心跳/呼吸加快</h4>
+                                        <p class="text-sm text-gray-500 mt-1">安靜且無發燒時，心跳每分鐘 > 120 次。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 新生兒補充 -->
+                        <div class="mt-6 pt-6 border-t border-macaron-coral/20">
+                            <h4 class="text-sm font-bold text-macaron-dark mb-2 flex items-center gap-2">
+                                <i data-lucide="baby" class="w-4 h-4"></i>
+                                新生兒特有警訊 (伊科病毒 11 型)
+                            </h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-xs bg-white text-gray-600 px-3 py-1 rounded-full border border-gray-100">發燒/低體溫</span>
+                                <span class="text-xs bg-white text-gray-600 px-3 py-1 rounded-full border border-gray-100">反應遲緩</span>
+                                <span class="text-xs bg-white text-gray-600 px-3 py-1 rounded-full border border-gray-100">喝奶量驟減</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- III. 預防與消毒 -->
+        <section id="prevention" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-10 h-10 rounded-full bg-macaron-mintLight flex items-center justify-center text-macaron-mint font-bold text-xl text-teal-600">3</div>
+                <h2 class="text-2xl font-bold text-macaron-dark">預防與消毒指南</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- 預防措施 -->
+                <div class="bg-white rounded-2xl p-8 shadow-card">
+                    <h3 class="text-xl font-bold text-macaron-dark mb-6">個人衛生防護</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-4 group">
+                            <div class="w-12 h-12 rounded-full bg-macaron-blueLight flex items-center justify-center text-macaron-blue group-hover:bg-macaron-blue group-hover:text-white transition-colors">
+                                <i data-lucide="hand-metal" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <strong class="block text-gray-700">正確洗手</strong>
+                                <span class="text-sm text-gray-500">濕、搓、沖、捧、擦 (酒精消毒無效!)</span>
+                            </div>
+                        </li>
+                        <li class="flex items-center gap-4 group">
+                            <div class="w-12 h-12 rounded-full bg-macaron-blueLight flex items-center justify-center text-macaron-blue group-hover:bg-macaron-blue group-hover:text-white transition-colors">
+                                <i data-lucide="shirt" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <strong class="block text-gray-700">返家更衣</strong>
+                                <span class="text-sm text-gray-500">回家先洗澡/更衣，接觸幼兒前務必洗手。</span>
+                            </div>
+                        </li>
+                        <li class="flex items-center gap-4 group">
+                            <div class="w-12 h-12 rounded-full bg-macaron-blueLight flex items-center justify-center text-macaron-blue group-hover:bg-macaron-blue group-hover:text-white transition-colors">
+                                <i data-lucide="home" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <strong class="block text-gray-700">生病不上學</strong>
+                                <span class="text-sm text-gray-500">感染後在家休息至少一週，避免交叉感染。</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 漂白水配置 (重點) -->
+                <div class="bg-macaron-mintLight rounded-2xl p-8 shadow-card border border-macaron-mint/30">
+                    <h3 class="text-xl font-bold text-teal-800 mb-2">漂白水配置 (含氯消毒)</h3>
+                    <p class="text-sm text-teal-600 mb-6">酒精對腸病毒效果不佳，請使用稀釋漂白水。</p>
+                    
+                    <div class="space-y-4">
+                        <!-- 500ppm -->
+                        <div class="bg-white p-4 rounded-xl shadow-sm">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-bold text-macaron-dark">環境日常清潔</span>
+                                <span class="text-xs bg-teal-100 text-teal-700 px-2 py-1 rounded">500ppm</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-gray-600">
+                                <i data-lucide="beaker" class="w-5 h-5 text-macaron-mint"></i>
+                                <span>10公升水 + 100cc (約5湯匙) 漂白水</span>
+                            </div>
+                        </div>
+
+                         <!-- 1000ppm -->
+                         <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-macaron-coral">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-bold text-macaron-dark">汙染物消毒</span>
+                                <span class="text-xs bg-red-100 text-red-700 px-2 py-1 rounded">1000ppm</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-gray-600">
+                                <i data-lucide="alert-triangle" class="w-5 h-5 text-macaron-coral"></i>
+                                <span>遭排泄物/嘔吐物污染時使用 (濃度雙倍)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- IV. 疫苗建議 -->
+        <section id="vaccine" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 font-bold text-xl">4</div>
+                <h2 class="text-2xl font-bold text-macaron-dark">疫苗接種 (A71型)</h2>
+            </div>
+
+            <div class="bg-white rounded-2xl overflow-hidden shadow-card border border-gray-100">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-macaron-blueLight">
+                            <tr>
+                                <th class="p-4 font-bold text-macaron-dark">項目</th>
+                                <th class="p-4 font-bold text-macaron-dark">詳細資訊</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr>
+                                <td class="p-4 font-medium text-macaron-blue whitespace-nowrap align-top">接種對象</
